@@ -7,9 +7,8 @@ process.env.TEST_DB_STORAGE = ":memory:";
 
 const { sequelize } = await import("../config/db.js");
 const { AdminAuditEvent, Course } = await import("../models/index.js");
-const { recordAdminAudit, sanitizeAuditMetadata } = await import(
-  "../services/adminAuditService.js"
-);
+const { recordAdminAudit, sanitizeAuditMetadata } =
+  await import("../services/adminAuditService.js");
 const { changeCourseStatus } = await import("../services/courseStateService.js");
 
 test.before(async () => {
