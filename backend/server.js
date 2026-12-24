@@ -9,6 +9,8 @@ import buildLogger, { logDestination } from "./utils/logger.js";
 
 import { connectDB, sequelize } from "./config/db.js";
 import { createGracefulShutdown } from "./gracefulShutdown.js";
+import { runAutoSeed } from "./utils/runAutoSeed.js";
+import { seedCourses } from "./scripts/seedCourses.js";
 
 // ================= ROUTES =================
 import authRoutes from "./routes/auth.js";
@@ -199,6 +201,10 @@ const startServer = async () => {
     log.info("Connecting to database...");
 
     await connectDB();
+    await runAutoSeed({
+      seed: seedCourses,
+      logger: log,
+    });
 
     server = http.createServer(app);
 
