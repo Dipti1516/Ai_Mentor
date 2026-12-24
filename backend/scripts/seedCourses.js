@@ -217,8 +217,7 @@ export async function seedCourses() {
 }
 
 const isDirectRun =
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isDirectRun) {
   seedCourses()

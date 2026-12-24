@@ -6,10 +6,7 @@ import { pathToFileURL } from "node:url";
 
 dotenv.config();
 
-export const seedSuperAdmin = async ({
-  connectDatabase = true,
-  closeDatabase = true,
-} = {}) => {
+export const seedSuperAdmin = async ({ connectDatabase = true, closeDatabase = true } = {}) => {
   const name = process.env.SUPER_ADMIN_NAME || process.env.ADMIN_NAME;
   const email = process.env.SUPER_ADMIN_EMAIL || process.env.ADMIN_EMAIL;
   const password = process.env.SUPER_ADMIN_PASSWORD || process.env.ADMIN_PASSWORD;
@@ -50,8 +47,7 @@ export const seedSuperAdmin = async ({
 };
 
 const isDirectRun =
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isDirectRun) {
   seedSuperAdmin()
