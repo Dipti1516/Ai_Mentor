@@ -162,8 +162,11 @@ export const createPaymentGatewayServices = ({
 
   return {
     // Stripe timeouts and retries are configured on the client itself.
-    createStripeCheckoutSession(options) {
-      return getStripeClient().checkout.sessions.create(options);
+    createStripeCheckoutSession(options, idempotencyKey) {
+      return getStripeClient().checkout.sessions.create(
+        options,
+        idempotencyKey ? { idempotencyKey } : undefined,
+      );
     },
     // Configuration errors are thrown here, before any call, and are never retried.
     createRazorpayOrder(options) {
